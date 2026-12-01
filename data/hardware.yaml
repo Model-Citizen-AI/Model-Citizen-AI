@@ -1,0 +1,30 @@
+# NPUs with an open driver stack. Shown on the front page (npu-hub shortcode),
+# Requirements and the FAQ (hw-table shortcode).
+# Versions are the first upstream release containing the driver; leave empty
+# while the driver is still under review.
+# One row per NPU core, matching the entries in etnaviv_hwdb.c and Mesa's
+# Teflon docs.
+- npu: VeriSilicon VIPNano-QI
+  socs: Amlogic A311D
+  kernel: etnaviv
+  kernel_since: "6.7"
+  mesa: etnaviv
+  mesa_since: "24.1"
+- npu: VeriSilicon VIPNano-SI+
+  socs: NXP i.MX 8M Plus
+  kernel: etnaviv
+  kernel_since: "6.8"
+  mesa: etnaviv
+  mesa_since: "25.0"
+- npu: Rockchip RKNN
+  socs: Rockchip RK3588
+  kernel: rocket
+  kernel_since: "6.18"
+  mesa: rocket
+  mesa_since: "25.3"
+- npu: Arm Ethos-U65 / U85
+  socs: NXP i.MX 93
+  kernel: ethosu
+  kernel_since: "6.19"
+  mesa: ethosu
+  mesa_since: "26.0"

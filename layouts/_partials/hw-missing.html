@@ -1,0 +1,5 @@
+{{- /* Shown under every list of supported hardware: where to go if yours is
+     missing. Markdown versions are in the hw-* shortcodes' .markdown.md files. */ -}}
+{{- with site.GetPage "/getting-started/new-hardware" }}
+<p class="hw-missing"><strong>Is your hardware missing?</strong> <a href="{{ .RelPermalink }}">Here's how to add support for it<span aria-hidden="true"> →</span></a></p>
+{{- end }}

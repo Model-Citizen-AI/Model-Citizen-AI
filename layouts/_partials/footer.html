@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <p>
+        <strong>{{ site.Title }}</strong> is a {{ with site.GetPage "/contribute/" }}<a href="{{ .RelPermalink }}">community project</a>{{ end }}.
+        This site is <a href="{{ site.Params.repo }}">open source</a> and pull requests are welcome.
+      </p>
+      <p class="footer-meta">
+        {{- with .OutputFormats.Get "markdown" }}
+        <a href="{{ .RelPermalink }}">This page as Markdown</a> ·
+        {{- end }}
+        <a href="{{ "llms.txt" | relURL }}">llms.txt</a> ·
+        Content licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </p>
+    </div>
+  </div>
+</footer>

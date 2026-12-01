@@ -1,0 +1,69 @@
+baseURL = 'https://model-citizen.ai/'
+locale = 'en-us'
+title = 'Model Citizen'
+enableRobotsTXT = true
+
+[params]
+  tagline = 'The Open Inference Stack'
+  description = 'Model Citizen is a community building the Open Inference Stack: open source drivers and tooling, developed upstream, that make AI accelerators work like any other hardware.'
+  repo = 'https://github.com/Model-Citizen-AI/Model-Citizen-AI'
+  repoBranch = 'main'
+  # Rotating words after "Open source AI acceleration for" on the front page.
+  spinner = [
+    'the edge', 'embedded devices', 'local models', 'robotics',
+    'full self driving', 'industrial', 'automotive', 'the future',
+  ]
+
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 10
+[[menus.main]]
+  name = 'Getting Started'
+  pageRef = '/getting-started'
+  weight = 20
+[[menus.main]]
+  name = 'Contribute'
+  pageRef = '/contribute'
+  weight = 30
+[[menus.main]]
+  name = 'FAQ'
+  pageRef = '/faq'
+  weight = 40
+[[menus.main]]
+  name = 'News'
+  pageRef = '/news'
+  weight = 50
+
+# Every page is also published as plain Markdown (index.md next to
+# index.html), and the site root gets an llms.txt index, so that people
+# feeding the docs to an AI assistant get clean source text.
+[outputFormats.markdown]
+  mediaType = 'text/markdown'
+  baseName = 'index'
+  isPlainText = true
+  rel = 'alternate'
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['html', 'markdown', 'llms']
+  section = ['html', 'markdown']
+  page = ['html', 'markdown']
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[taxonomies]
+
+# Resolve root-relative Markdown links like [x](/contribute/) to the page's
+# permalink, so they keep working when the site is served from a subpath
+# (e.g. a GitHub Pages project URL).
+[markup.goldmark.renderHooks.link]
+  useEmbedded = "fallback"

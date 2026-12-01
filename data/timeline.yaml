@@ -1,0 +1,569 @@
+# Open AI timeline on the About page, drawn by the timeline shortcode
+# (layouts/_shortcodes/timeline.html and assets/js/timeline.js). The
+# interactive strip, the "All entries as a list" table and the Markdown version
+# are all generated from this file.
+#
+# Entries are listed oldest first. Each has:
+#   group    A (ideas: papers), B (built with: code, weights, datasets) or
+#            C (the open edge stack); see "groups" below.
+#   date     YYYY-MM-DD, or YYYY-MM / YYYY when only the month or year is
+#            known (drawn mid-month / mid-year).
+#   name     shown on the entry's card and in the list.
+#   label    optional: also print this text under the strip (hovering it opens
+#            the entry's card, as the mark does). Keep these few.
+#   desc     one or two plain sentences.
+#   license  optional.
+#   flags    optional: "ow" (open weights with use restrictions; drawn hollow)
+#            and "agpl" (adds the AGPL note to the card). See "notes".
+#
+# Source: Mike Turquette's About page mockup (Nov 2026).
+
+groups:
+  A:
+    name: Ideas
+    long: 'Ideas: papers and publications'
+    shape: circle
+  B:
+    name: Built with
+    long: 'Built with: code, weights and datasets'
+    shape: square
+  C:
+    name: Edge stack
+    long: Open drivers, compilers and the edge stack
+    shape: diamond
+notes:
+  ow: 'Open weights: the model file is free to download, but the license restricts
+    some uses, so it is not open source under the OSI definition.'
+  agpl: AGPL-3.0 is a copyleft open-source license that also requires sharing source
+    code with users of a network service.
+entries:
+- group: A
+  date: '1998'
+  name: LeNet-5 paper
+  desc: Yann LeCun's team published the design of a convolutional neural network (a
+    network that scans an image in small overlapping patches) for reading handwriting,
+    the template for later vision models.
+- group: B
+  date: '1998'
+  name: MNIST dataset
+  desc: LeCun's team gave away a dataset of handwritten digits that became the free
+    standard test for a generation of researchers.
+  license: Free download
+- group: A
+  date: '2009'
+  name: ImageNet paper
+  desc: Fei-Fei Li's team published the method for building a large labelled image
+    collection, which set the shared benchmark that made progress measurable.
+- group: B
+  date: '2009'
+  name: ImageNet dataset
+  desc: Millions of labelled images were made available to the research community
+    and became the shared training and test set for vision models.
+  license: Free for non-commercial research
+- group: B
+  date: 2010-01
+  name: ROS 1.0
+  desc: Willow Garage released version 1.0 of ROS, the open robot middleware (the
+    shared messaging, driver and tool layer) that most robots are now built on.
+  license: BSD
+- group: B
+  date: '2011'
+  name: cuda-convnet (AlexNet code)
+  desc: Alex Krizhevsky published the GPU training code that AlexNet was built on;
+    the exact 2012 AlexNet code was released in 2025.
+  license: BSD-style
+- group: A
+  date: '2012'
+  name: AlexNet paper
+  label: AlexNet
+  desc: The paper that started the deep-learning boom showed how to train a large
+    network on graphics cards, published for anyone to read and reproduce.
+- group: B
+  date: '2015-11-09'
+  name: TensorFlow
+  label: TensorFlow
+  desc: Google released its internal machine-learning framework, free for research
+    and commercial use.
+  license: Apache 2.0
+- group: A
+  date: '2015-12-10'
+  name: ResNet paper
+  desc: Microsoft Research published residual networks (networks with shortcut connections
+    that let very deep models train reliably), still a standard backbone for vision
+    models, including on NPUs.
+- group: B
+  date: 2016-09
+  name: PyTorch
+  desc: Facebook's research lab released PyTorch as open source; it became the framework
+    most AI research is written in.
+  license: BSD-style
+- group: A
+  date: '2017-04-17'
+  name: MobileNets paper
+  desc: Google published a family of small, efficient vision networks designed for
+    phones and embedded chips.
+- group: A
+  date: 2017-06
+  name: “Attention Is All You Need”
+  label: Transformer
+  desc: Google researchers published the Transformer architecture, the design behind
+    every modern large language model, on arXiv (a free public archive of research
+    papers).
+- group: B
+  date: '2017-09-07'
+  name: ONNX
+  desc: Microsoft and Facebook created a vendor-neutral file format for trained models,
+    so a model built in one framework can run on another vendor's runtime or accelerator.
+  license: Apache 2.0
+- group: B
+  date: '2017-12-08'
+  name: ROS 2 Ardent Apalone
+  desc: The first stable release of ROS 2, rebuilt for real-time control, embedded
+    boards and commercial products.
+  license: Apache 2.0
+- group: A
+  date: '2017-12-15'
+  name: Integer quantization paper
+  desc: Google published the method for running networks with 8-bit integer arithmetic
+    instead of floating point, the technique that edge NPUs depend on.
+- group: B
+  date: '2019'
+  name: Hugging Face Transformers
+  desc: An open-source library put hundreds of published models behind one common
+    interface, and its model hub became the place where open models are shared.
+  license: Apache 2.0
+- group: A
+  date: '2020-10-22'
+  name: Vision Transformer (ViT) paper
+  desc: Google showed that the Transformer design works for images as well as text,
+    opening the way for today's vision and multimodal models.
+- group: B
+  date: '2021-01-05'
+  name: CLIP code and weights
+  desc: OpenAI released the image-and-text model.
+  license: MIT
+- group: A
+  date: '2021-02-26'
+  name: CLIP paper
+  desc: OpenAI published a method for teaching a model to connect images with plain-language
+    descriptions, now a building block of image generators and robot models.
+- group: A
+  date: '2021-12-20'
+  name: Latent diffusion paper
+  desc: Researchers at LMU Munich and Heidelberg published the method that became
+    Stable Diffusion.
+- group: B
+  date: '2022-05-23'
+  name: MuJoCo open-sourced
+  desc: Google DeepMind released the full source of MuJoCo, the physics simulator
+    most robot-learning research trains in.
+  license: Apache 2.0
+- group: B
+  date: '2022-08-22'
+  name: Stable Diffusion
+  label: Stable Diffusion
+  desc: A high-quality image generator was released with its code and weights for
+    anyone to download and run on a consumer graphics card.
+  license: CreativeML OpenRAIL-M
+  flags:
+  - ow
+- group: B
+  date: '2022-09-12'
+  name: PyTorch Foundation
+  desc: Meta moved PyTorch to a new foundation under the Linux Foundation, governed
+    jointly by AMD, AWS, Google, Meta, Microsoft and NVIDIA.
+- group: B
+  date: '2022-09-21'
+  name: Whisper
+  label: Whisper
+  desc: OpenAI released its speech-recognition model, code and weights.
+  license: MIT
+- group: B
+  date: '2022-09-25'
+  name: whisper.cpp
+  desc: Georgi Gerganov rewrote Whisper in plain C/C++ so speech recognition runs
+    on CPUs, phones and small boards.
+  license: MIT
+- group: A
+  date: '2022-12-06'
+  name: Whisper paper
+  desc: OpenAI published how it trained a speech-recognition model on 680,000 hours
+    of audio, alongside releasing the model.
+- group: B
+  date: 2023-01
+  name: Ultralytics YOLOv8
+  desc: A widely used real-time object detector, with code and weights; its successors
+    YOLO11 and YOLO26 followed.
+  license: AGPL-3.0
+  flags:
+  - agpl
+- group: A
+  date: '2023-02-27'
+  name: LLaMA paper
+  label: Llama
+  desc: Meta published how to train strong language models using only publicly available
+    data.
+- group: B
+  date: '2023-03-10'
+  name: llama.cpp and GGUF
+  desc: A C/C++ runtime made it possible to run open-weight language models on laptops
+    and small boards; its GGUF file format became the common way to share compressed
+    models.
+  license: MIT
+- group: A
+  date: '2023-04-05'
+  name: Segment Anything paper
+  desc: Meta published a model that can outline any object in an image, plus how it
+    built the 1.1-billion-mask dataset behind it.
+- group: B
+  date: '2023-04-05'
+  name: Segment Anything
+  desc: Meta released the model along with the SA-1B dataset for research use.
+  license: Apache 2.0
+- group: A
+  date: '2023-04-14'
+  name: DINOv2 paper
+  desc: Meta published a way to learn general-purpose visual features without labelled
+    data; these features now sit inside many robot and depth models.
+- group: B
+  date: 2023-07
+  name: Llama 2 and Mistral 7B
+  desc: Meta released Llama 2 as open weights for most commercial use, and Mistral
+    released Mistral 7B under the fully open Apache 2.0 license.
+  license: Llama 2 Community License; Apache 2.0
+  flags:
+  - ow
+- group: B
+  date: '2023-08-31'
+  name: DINOv2
+  desc: Meta released its visual-feature models, relicensed to Apache 2.0 in August
+    2023 so companies can use them.
+  license: Apache 2.0
+- group: A
+  date: '2023-10-13'
+  name: Open X-Embodiment paper
+  desc: Google DeepMind and 21 institutions showed that pooling data from 22 different
+    robot types trains a model that works better on each of them.
+- group: B
+  date: '2023-10-13'
+  name: Open X-Embodiment dataset and RT-X
+  desc: Over 1 million robot trajectories from 22 robot types, plus RT-X model checkpoints,
+    were released for anyone to train on.
+  license: Apache 2.0 (each contributed dataset keeps its lab's licence)
+- group: B
+  date: '2023-12-05'
+  name: AI Alliance
+  desc: IBM, Meta and about 50 companies, universities and labs formed a group to
+    promote open models, open tools and open benchmarks.
+- group: B
+  date: 2024-01
+  name: Depth Anything
+  desc: Code and the small model for single-camera depth estimation that fits on edge
+    hardware.
+  license: Apache 2.0
+- group: A
+  date: '2024-01-19'
+  name: Depth Anything paper
+  desc: Researchers from the University of Hong Kong and TikTok published a model
+    that estimates depth from a single ordinary camera image.
+- group: A
+  date: '2024-03-19'
+  name: DROID paper
+  desc: Eighteen labs described how they collected 76,000 robot demonstrations in
+    564 real homes and offices on one shared robot setup.
+  license: Paper CC BY 4.0
+- group: B
+  date: '2024-03-19'
+  name: DROID dataset
+  desc: The 350-hour real-world robot manipulation dataset was released with its training
+    code and hardware setup guide.
+  license: CC BY 4.0
+- group: B
+  date: '2024-04-18'
+  name: Llama 3 and Phi-3
+  desc: Meta released Llama 3 as open weights, and Microsoft released Phi-3-mini,
+    a small model built to run on phones.
+  license: Llama 3 Community License; MIT
+  flags:
+  - ow
+- group: B
+  date: 2024-05
+  name: LeRobot
+  desc: Hugging Face released a library of robot models, datasets and tools that works
+    with low-cost robot arms.
+  license: Apache 2.0
+- group: A
+  date: '2024-05-20'
+  name: Octo paper
+  desc: Berkeley, Stanford and partners published the first fully open generalist
+    robot model, small enough to fine-tune for a new robot.
+- group: B
+  date: '2024-05-20'
+  name: Octo
+  label: Octo
+  desc: Code and weights of the first fully open generalist robot model, small 27M
+    and 93M-parameter models built to be fine-tuned for a new robot.
+  license: MIT
+- group: B
+  date: '2024-05-23'
+  name: ROS 2 Jazzy Jalisco
+  desc: A long-term support release of ROS 2, maintained to May 2029, for Ubuntu 24.04.
+  license: Apache 2.0
+- group: A
+  date: '2024-06-13'
+  name: OpenVLA paper
+  desc: Stanford, Berkeley and partners published an open vision-language-action model
+    (a model that takes camera images and an instruction and outputs robot movements).
+- group: B
+  date: 2024-06
+  name: OpenVLA
+  desc: Code and the 7-billion-parameter robot model.
+  license: MIT
+  flags:
+  - ow
+- group: B
+  date: 2024-06
+  name: Florence-2
+  desc: Microsoft released a small vision model that captions, detects and segments
+    objects from one set of weights.
+  license: MIT
+- group: B
+  date: '2024-07-29'
+  name: SAM 2
+  label: SAM 2
+  desc: Meta extended Segment Anything from still images to video, with the SA-V dataset
+    of 51,000 videos.
+  license: Apache 2.0; dataset CC BY 4.0
+- group: C
+  date: '2024-09-04'
+  name: TensorFlow Lite becomes LiteRT
+  desc: Google renamed its on-device runtime and opened it to PyTorch, JAX and Keras
+    models.
+  license: Apache 2.0
+- group: B
+  date: '2024-09-26'
+  name: 1 million models on Hugging Face
+  desc: The public model hub passed one million shared models, most of them variants
+    people fine-tuned from open releases.
+- group: B
+  date: '2024-09-27'
+  name: YOLO11
+  desc: Ultralytics launched the successor to YOLOv8, the real-time object detector
+    most often deployed on embedded boards.
+  license: AGPL-3.0
+  flags:
+  - agpl
+- group: B
+  date: '2024-10-01'
+  name: Whisper large-v3-turbo
+  desc: OpenAI cut Whisper's decoder from 32 layers to 4, making its best speech model
+    fast enough for much smaller hardware.
+  license: MIT
+- group: B
+  date: '2024-10-21'
+  name: Moonshine
+  desc: Useful Sensors released tiny speech-recognition models built for microcontroller-class
+    and edge devices.
+  license: MIT
+- group: C
+  date: '2024-10-21'
+  name: RVA23 profile ratified
+  desc: RISC-V International ratified RVA23, a fixed set of open instruction-set extensions
+    for Linux-class processors that makes the vector instructions AI code needs mandatory.
+  license: Open standard
+- group: A
+  date: '2024-10-28'
+  name: Open Source AI Definition 1.0
+  desc: The Open Source Initiative published the first agreed definition of open-source
+    AI, which requires the code, the weights and enough information about the training
+    data to rebuild the model.
+- group: A
+  date: '2024-10-31'
+  name: π0 paper
+  desc: Physical Intelligence published the design of a general-purpose robot control
+    model.
+- group: B
+  date: '2024-11-26'
+  name: SmolVLM
+  desc: Hugging Face released a small vision-language model (it reads images and answers
+    questions about them) for laptops and edge boards.
+  license: Apache 2.0
+- group: B
+  date: '2025-01-20'
+  name: DeepSeek-R1
+  desc: A frontier-level reasoning model was released openly.
+  license: MIT
+- group: A
+  date: '2025-01-22'
+  name: DeepSeek-R1 paper
+  desc: DeepSeek published how it trained a frontier-level reasoning model, alongside
+    releasing the model itself.
+- group: B
+  date: '2025-01-27'
+  name: Kokoro TTS 1.0
+  desc: A community-built 82-million-parameter text-to-speech model that runs on a
+    CPU.
+  license: Weights Apache 2.0; code MIT
+- group: B
+  date: '2025-02-04'
+  name: π0 in openpi
+  desc: Physical Intelligence released the code and weights of its robot model.
+  license: Apache 2.0
+- group: A
+  date: '2025-03-18'
+  name: GR00T N1 paper
+  desc: NVIDIA published the design of an open foundation model (a large general model
+    that others adapt to their own tasks) for humanoid robots.
+- group: B
+  date: '2025-03-18'
+  name: GR00T N1 weights
+  desc: NVIDIA released its 2-billion-parameter humanoid robot model and its training
+    data.
+  license: Code Apache 2.0; weights NVIDIA non-commercial licence
+  flags:
+  - ow
+- group: B
+  date: '2025-04-04'
+  name: OpenSSF model signing 1.0
+  desc: The Open Source Security Foundation released a standard tool for signing AI
+    model files so users can check a model has not been tampered with.
+  license: Apache 2.0
+- group: B
+  date: '2025-04-14'
+  name: Hugging Face acquires Pollen Robotics
+  desc: Hugging Face bought the French maker of the open-source Reachy humanoid robot.
+  license: Reachy 2 software Apache 2.0
+- group: B
+  date: '2025-04-28'
+  name: SO-101 robot arm
+  desc: Hugging Face and The Robot Studio released a 3D-printable robot arm costing
+    about $100 to $130 in parts, the standard arm for LeRobot.
+  license: Apache 2.0 (hardware design files)
+- group: B
+  date: '2025-04-29'
+  name: Qwen3
+  label: Qwen
+  desc: Alibaba released a family of models from 0.6 to 235 billion parameters, including
+    sizes small enough for embedded devices.
+  license: Apache 2.0
+- group: B
+  date: '2025-05-07'
+  name: PyTorch Foundation expands
+  desc: The foundation became an umbrella for other open AI projects, starting with
+    the vLLM inference engine and the DeepSpeed training library.
+- group: A
+  date: '2025-06-02'
+  name: SmolVLA paper
+  desc: Hugging Face published a small robot-control model trained only on community-shared
+    datasets, designed to run on a laptop.
+- group: B
+  date: '2025-06-03'
+  name: SmolVLA
+  desc: Hugging Face released the robot model and its training code.
+  license: Apache 2.0
+- group: A
+  date: '2025-06-11'
+  name: V-JEPA 2 paper
+  desc: Meta published a world model (a model that predicts what will happen next
+    in a video) that lets a robot arm plan pick-and-place moves in rooms it has never
+    seen.
+- group: B
+  date: '2025-06-11'
+  name: V-JEPA 2
+  desc: Meta released the video world model, including a robot-control version trained
+    on 62 hours of DROID data.
+  license: MIT
+- group: B
+  date: 2025-06
+  name: GR00T N1.5
+  desc: NVIDIA published the weights of its updated humanoid robot model.
+  license: NVIDIA non-commercial licence
+  flags:
+  - ow
+- group: B
+  date: '2025-07-09'
+  name: Reachy Mini
+  desc: Hugging Face opened orders for an open desktop robot from $299, with hardware,
+    software and simulation all published.
+  license: Apache 2.0
+- group: B
+  date: '2025-08-05'
+  name: OpenAI gpt-oss
+  desc: OpenAI published open-weight models under Apache 2.0 for the first time since
+    2019.
+  license: Apache 2.0
+- group: B
+  date: 2025-09
+  name: π0.5 in openpi
+  desc: Physical Intelligence released the weights of its improved robot model.
+  license: Code Apache 2.0; weights under Gemma terms
+  flags:
+  - ow
+- group: B
+  date: '2025-09-29'
+  name: Newton joins the Linux Foundation
+  desc: Disney Research, Google DeepMind and NVIDIA placed their GPU robot-simulation
+    engine under neutral Linux Foundation governance.
+  license: Apache 2.0
+- group: B
+  date: '2025-12-15'
+  name: GR00T N1.6
+  desc: NVIDIA released the next version of its humanoid robot model.
+  license: NVIDIA non-commercial licence
+  flags:
+  - ow
+- group: C
+  date: '2026-01-29'
+  name: The first RVA23 chips with built-in AI, such as SpacemiT's K3, reach developers
+  desc: SpacemiT launched the K3, an 8-core RISC-V chip with built-in AI cores, on
+    29 January 2026, with first deliveries from late April. The instruction set is
+    an open standard; the chip itself is a commercial product.
+- group: A
+  date: '2026-02-26'
+  name: LeRobot paper
+  desc: Hugging Face published the design of its open robot-learning library; the
+    paper was accepted at ICLR 2026.
+  license: Paper CC BY 4.0
+- group: B
+  date: '2026-04-02'
+  name: Gemma 4
+  label: Gemma
+  desc: Google moved its open model family to Apache 2.0, with small sizes built for
+    phones and edge devices.
+  license: Apache 2.0
+- group: B
+  date: '2026-04-08'
+  name: Safetensors joins the PyTorch Foundation
+  desc: Hugging Face handed its safe model file format (which cannot hide executable
+    code) to neutral governance.
+  license: Apache 2.0
+- group: B
+  date: '2026-04-17'
+  name: GR00T N1.7
+  desc: NVIDIA's humanoid robot model became available for commercial use.
+  license: NVIDIA Open Model License
+  flags:
+  - ow
+- group: A
+  date: '2026-04-21'
+  name: VLA Foundry paper
+  desc: Toyota Research Institute published an open framework for training robot-control
+    models from scratch.
+- group: B
+  date: '2026-04-21'
+  name: VLA Foundry
+  desc: Toyota Research Institute released its framework for training robot-control
+    models, with all multi-task model weights.
+  license: MIT
+- group: B
+  date: '2026-05-22'
+  name: ROS 2 Lyrical Luth
+  desc: The newest long-term support release of ROS 2, maintained to May 2031, for
+    Ubuntu 26.04 on x86 and Arm.
+  license: Apache 2.0
+- group: C
+  date: '2026-06-06'
+  name: OpenCV 5.0
+  desc: The standard open computer-vision library shipped a rewritten neural-network
+    engine with tuned code for Arm, RISC-V and Qualcomm chips.
+  license: Apache 2.0

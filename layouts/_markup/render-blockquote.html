@@ -1,0 +1,11 @@
+{{- /* GitHub-style alerts: > [!NOTE], > [!TIP], > [!WARNING], plus > [!DRAFT] for
+     reviewer notes that must be resolved before launch. */ -}}
+{{- if eq .Type "alert" }}
+{{- $titles := dict "note" "Note" "tip" "Tip" "important" "Important" "warning" "Warning" "caution" "Caution" "draft" "Draft: check before launch" }}
+<aside class="callout callout-{{ .AlertType }}">
+  <p class="callout-title">{{ with .AlertTitle }}{{ . }}{{ else }}{{ or (index $titles .AlertType) (title .AlertType) }}{{ end }}</p>
+  {{ .Text }}
+</aside>
+{{- else }}
+<blockquote>{{ .Text }}</blockquote>
+{{- end }}

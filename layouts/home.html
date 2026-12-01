@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1>{{ site.Params.tagline }}</h1>
+      <p class="spinner-line">
+        Open source AI acceleration for
+        <span class="spinner" aria-live="off">
+          {{- range $i, $w := site.Params.spinner }}<span{{ if eq $i 0 }} class="on"{{ end }}>{{ $w }}</span>{{ end -}}
+        </span>
+      </p>
+      <p class="hero-lede">{{ .Params.lede }}</p>
+      {{- with site.GetPage "/about" }}
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="{{ .RelPermalink }}">Learn More</a>
+      </p>
+      {{- end }}
+    </div>
+    <div class="hero-art" aria-hidden="true">{{ partial "logo.html" . }}</div>
+  </div>
+</section>
+{{ partial "latest-news.html" . }}
+<div class="wrap">
+  <article class="prose prose-wide home-body">
+    {{ .Content }}
+  </article>
+</div>
+<script>
+  (() => {
+    const words = document.querySelectorAll('.spinner > span');
+    if (words.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      words[i].classList.remove('on');
+      i = (i + 1) % words.length;
+      words[i].classList.add('on');
+    }, 2200);
+  })();
+</script>
+{{ end }}

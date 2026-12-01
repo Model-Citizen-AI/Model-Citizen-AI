@@ -1,0 +1,14 @@
+// Zed project settings. Needs the rumdl extension (zed://extension/rumdl).
+{
+  "languages": {
+    "Markdown": {
+      // Zed formats Markdown with Prettier by default; use rumdl instead, so
+      // saving applies .rumdl.toml (including rewrapping to 80 columns).
+      "formatter": { "language_server": { "name": "rumdl" } },
+      "format_on_save": "on",
+      // Column used by `editor: rewrap` (alt-q) and the wrap guide.
+      "preferred_line_length": 80,
+      "show_wrap_guides": true
+    }
+  }
+}

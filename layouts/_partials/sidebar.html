@@ -1,0 +1,23 @@
+{{- /* Section sidebar. Pages with a "group" front matter value are listed
+     under that heading; the rest go at the top with the section's own page.
+     Groups appear in the order of their first page's weight. */ -}}
+{{- $section := .CurrentSection }}
+{{- $pages := $section.RegularPages.ByWeight }}
+{{- $groups := slice "" }}
+{{- range $pages }}{{ with .Params.group }}{{ if not (in $groups .) }}{{ $groups = $groups | append . }}{{ end }}{{ end }}{{ end }}
+<nav class="sidebar" aria-label="{{ $section.Title }}">
+  {{- range $groups }}
+  {{- $group := . }}
+  {{- with $group }}<p class="sidebar-group">{{ . }}</p>{{ end }}
+  <ul>
+    {{- if not $group }}
+    <li><a href="{{ $section.RelPermalink }}"{{ if eq $section $ }} aria-current="page"{{ end }}>{{ $section.LinkTitle }}</a></li>
+    {{- end }}
+    {{- range $pages }}
+    {{- if eq (or .Params.group "") $group }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+  {{- end }}
+</nav>

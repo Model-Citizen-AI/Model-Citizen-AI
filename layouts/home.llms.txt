@@ -1,0 +1,35 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Every page on this site is also available as Markdown at the same URL with
+`index.md` appended. The pages below are listed in reading order.
+
+## About
+
+- [{{ site.Title }}: {{ site.Params.tagline }}]({{ (.OutputFormats.Get "markdown").Permalink }}): Where to start, and the hardware supported today.
+{{- with site.GetPage "/about" }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{ range where site.Sections.ByWeight "Section" "ne" "news" }}
+## {{ .Title }}
+
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- range .RegularPages.ByWeight }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{ end }}
+{{- with where (where site.RegularPages "Section" "") "Path" "ne" "/about" }}
+## Reference
+{{ range .ByWeight }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{ end -}}
+{{- with site.GetPage "/news" }}
+## {{ .Title }}
+
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}): {{ .Description }} Newest first.
+{{- range .RegularPages.ByDate.Reverse }}
+- {{ .Date.Format "2006-01-02" }}: [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+{{ end -}}

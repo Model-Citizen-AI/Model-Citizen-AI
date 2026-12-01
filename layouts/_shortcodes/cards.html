@@ -1,0 +1,7 @@
+{{- /* Splits the inner Markdown on "### " headings and renders each heading
+     plus its text as one card in a grid. */ -}}
+<div class="cards">
+  {{- range after 1 (split (printf "\n%s" .Inner) "\n### ") }}
+  <div class="card">{{ printf "### %s" . | $.Page.RenderString }}</div>
+  {{- end }}
+</div>

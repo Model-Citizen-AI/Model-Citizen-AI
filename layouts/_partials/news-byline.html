@@ -1,0 +1,8 @@
+{{- /* Date and author line for a news post. "author" in front matter can be
+     a single name or a list of names. */ -}}
+<p class="news-byline">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+  {{- with .Params.author }}
+  · <span class="news-author">{{ if reflect.IsSlice . }}{{ delimit . ", " " and " }}{{ else }}{{ . }}{{ end }}</span>
+  {{- end }}
+</p>

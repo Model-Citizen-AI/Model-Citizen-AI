@@ -1,0 +1,13 @@
+{{- /* Call-to-action band; the whole band is one link.
+     {{< cta title="..." page="/section" label="Button text" >}}optional text{{< /cta >}}
+     The optional text is shown as plain text, since links can't be nested. */ -}}
+{{- $target := site.GetPage (.Get "page") }}
+{{- if not $target }}{{ errorf "cta: page %q not found (%s)" (.Get "page") .Position }}{{ end }}
+{{- $text := trim (.Inner | .Page.RenderString | plainify) " \n" }}
+<a class="cta" href="{{ $target.RelPermalink }}">
+  <span class="cta-text">
+    {{- with .Get "title" }}<span class="cta-title">{{ . }}</span>{{ end }}
+    {{- with $text }}<span class="cta-desc">{{ . }}</span>{{ end }}
+  </span>
+  <span class="cta-action">{{ or (.Get "label") $target.Title }}<span class="cta-arrow" aria-hidden="true">→</span></span>
+</a>

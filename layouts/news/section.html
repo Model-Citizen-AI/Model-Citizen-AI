@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="wrap">
+  <div class="prose">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+    </header>
+    {{ .Content }}
+    {{- range .RegularPages.ByDate.Reverse }}
+    <article class="news-item">
+      <header>
+        {{ partial "news-byline.html" . }}
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      </header>
+      {{ .Content }}
+    </article>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <p class="news-feed">Follow along with the <a href="{{ .RelPermalink }}">RSS feed</a>.</p>
+    {{- end }}
+    {{ partial "page-meta.html" . }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,109 @@
+{{- /* Vendor stack vs. open stack diagram. All text comes from
+     data/architecture.yaml; the layout below is computed from its rows. */ -}}
+{{- $d := hugo.Data.architecture }}
+{{- $boxH := 46 }}{{ $step := 54 }}
+{{- $leftX := 20 }}{{ $rightX := 420 }}{{ $colW := 340 }}{{ $spanW := 740 }}
+{{- $firstY := 84 }}
+{{- /* Uneven stacking on the vendor side: x offset and width of each box,
+     repeating if there are more rows. Keep widths above about 285 so the
+     notes still fit. */}}
+{{- $dxs := slice 10 0 26 4 36 }}{{ $ws := slice 322 306 314 296 290 }}
+{{- /* Each vendor box is also tilted (degrees, about its centre) and
+     nudged up or down. */}}
+{{- $tilts := slice -1.4 1.1 -0.6 1.6 -1.0 }}{{ $dys := slice 0 -2 2 -1 1 }}
+
+{{- $n := len $d.rows }}
+{{- $rowsBottom := add $firstY (mul $n $step) -8 }}
+{{- $hwY := add $rowsBottom 12 }}
+{{- $height := add $hwY 40 12 }}
+{{- $coreTop := 0 }}{{ $coreBottom := 0 }}
+{{- range $i, $r := $d.rows }}
+  {{- $excluded := and (isset $r.open "core") (not $r.open.core) }}
+  {{- if and (or $r.open.core (not $r.open.swap)) (not $excluded) (not $coreTop) }}{{ $coreTop = add $firstY (mul $i $step) }}{{ end }}
+  {{- if and $coreTop (not $excluded) }}{{ $coreBottom = add $firstY (mul $i $step) $boxH }}{{ end }}
+  {{- with $r.open.swap }}{{ if ne (len .) 2 }}{{ warnf "arch-diagram: %q needs exactly two swap entries" $r.open.title }}{{ end }}{{ end }}
+  {{- range slice $r.vendor $r.open }}
+    {{- if gt (strings.RuneCount .title) 32 }}{{ warnf "arch-diagram: title %q may not fit its box (keep it to about 32 characters)" .title }}{{ end }}
+    {{- if gt (strings.RuneCount .note) 44 }}{{ warnf "arch-diagram: note %q may not fit its box (keep it to about 44 characters)" .note }}{{ end }}
+  {{- end }}
+{{- end }}
+
+{{- /* Plain-text description for screen readers. */}}
+{{- $vendorTitles := slice }}{{ $openTitles := slice }}
+{{- range $d.rows }}
+  {{- $vendorTitles = $vendorTitles | append .vendor.title }}
+  {{- $t := .open.title }}{{ range .open.swap }}{{ $t = printf "%s, or %s" $t .title }}{{ end }}
+  {{- $openTitles = $openTitles | append $t }}
+{{- end }}
+<figure class="arch">
+  <div class="arch-scroll">
+  <svg viewBox="0 0 {{ add $rightX $colW 40 }} {{ $height }}" role="img" aria-labelledby="arch-title arch-desc">
+    <title id="arch-title">{{ $d.headings.vendor }} vs. {{ $d.headings.open }}</title>
+    <desc id="arch-desc">Both stacks run {{ lower $d.top }} on {{ $d.bottom }}. {{ $d.headings.vendor }}, from top to bottom: {{ delimit $vendorTitles "; " }}. {{ $d.headings.open }}, from top to bottom: {{ delimit $openTitles "; " }}.</desc>
+    <text class="ad-head ad-head-vendor" x="{{ add $leftX (div $colW 2) }}" y="20" text-anchor="middle">{{ $d.headings.vendor }}</text>
+    <text class="ad-head ad-head-open" x="{{ add $rightX (div $colW 2) }}" y="20" text-anchor="middle">{{ $d.headings.open }}</text>
+
+    {{- /* Vendor side: unevenly stacked, with a padlock on closed layers. */}}
+    <g class="ad-wobble">
+      <rect class="ad-span" x="{{ $leftX }}" y="34" width="{{ $colW }}" height="40" rx="8"/>
+      <text class="ad-t" x="{{ add $leftX (div $colW 2) }}" y="59" text-anchor="middle">{{ $d.top }}</text>
+      {{- range $i, $r := $d.rows }}
+      {{- $y := add $firstY (mul $i $step) (index $dys (mod $i (len $dys))) }}
+      {{- $x := add $leftX (index $dxs (mod $i (len $dxs))) }}
+      {{- $w := index $ws (mod $i (len $ws)) }}
+      <g class="ad-vendor" transform="rotate({{ index $tilts (mod $i (len $tilts)) }} {{ add $x (div $w 2) }} {{ add $y (div $boxH 2) }})">
+        <rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $boxH }}" rx="8"/>
+        <text class="ad-t" x="{{ add $x 16 }}" y="{{ add $y 20 }}">{{ $r.vendor.title }}</text>
+        <text class="ad-s" x="{{ add $x 16 }}" y="{{ add $y 37 }}">{{ $r.vendor.note }}</text>
+        {{- if $r.vendor.closed }}
+        <g class="ad-lock" transform="translate({{ add $x $w -28 }} {{ add $y 13 }})">
+          <path d="M3 8V5a4 4 0 0 1 8 0v3"/>
+          <rect x="0" y="8" width="14" height="11" rx="2"/>
+        </g>
+        {{- end }}
+      </g>
+      {{- end }}
+    </g>
+
+    {{- /* Open side: swappable upper layers over a fixed core. */}}
+    <rect class="ad-span" x="{{ $rightX }}" y="34" width="{{ $colW }}" height="40" rx="8"/>
+    <text class="ad-t" x="{{ add $rightX (div $colW 2) }}" y="59" text-anchor="middle">{{ $d.top }}</text>
+    {{- range $i, $r := $d.rows }}
+    {{- $y := add $firstY (mul $i $step) }}
+    {{- if $r.open.swap }}
+    {{- /* A swappable row inside the brace is drawn like the core. */}}
+    <rect class="{{ cond (eq $r.open.core true) "ad-swap-core" "ad-swap" }}" x="{{ $rightX }}" y="{{ $y }}" width="{{ $colW }}" height="{{ $boxH }}" rx="8"/>
+    {{- range $k, $s := (slice (dict "title" $r.open.title "note" $r.open.note)) | append $r.open.swap }}
+    <g class="ad-cyc ad-cyc-{{ $k }}">
+      <text class="ad-t" x="{{ add $rightX 16 }}" y="{{ add $y 20 }}">{{ $s.title }}</text>
+      <text class="ad-s" x="{{ add $rightX 16 }}" y="{{ add $y 37 }}">{{ $s.note }}</text>
+    </g>
+    {{- end }}
+    <g class="ad-swap-icon" transform="translate({{ add $rightX $colW -38 }} {{ add $y 23 }})">
+      <title>swappable</title>
+      <path d="M0-4H22M18-8l4 4-4 4M24 5H2M6 1L2 5l4 4"/>
+    </g>
+    {{- else }}
+    {{- /* A row left out of the brace ("core: false") is drawn plain. */}}
+    <g class="{{ cond (and (isset $r.open "core") (not $r.open.core)) "ad-plain" "ad-open" }}">
+      <rect x="{{ $rightX }}" y="{{ $y }}" width="{{ $colW }}" height="{{ $boxH }}" rx="8"/>
+      <text class="ad-t" x="{{ add $rightX 16 }}" y="{{ add $y 20 }}">{{ $r.open.title }}</text>
+      <text class="ad-s" x="{{ add $rightX 16 }}" y="{{ add $y 37 }}">{{ $r.open.note }}</text>
+    </g>
+    {{- end }}
+    {{- end }}
+
+    {{- with $d.core_label }}{{ if $coreTop }}
+    {{- $braceX := add $rightX $colW 14 }}{{ $braceMid := div (add $coreTop $coreBottom) 2 }}
+    <path class="ad-brace" d="M{{ $braceX }} {{ $coreTop }}V{{ $coreBottom }}"/>
+    <text class="ad-brace-t" x="{{ add $braceX 12 }}" y="{{ $braceMid }}" transform="rotate(90 {{ add $braceX 12 }} {{ $braceMid }})" text-anchor="middle">{{ . }}</text>
+    {{- end }}{{ end }}
+
+    <rect class="ad-span" x="{{ $leftX }}" y="{{ $hwY }}" width="{{ $spanW }}" height="40" rx="8"/>
+    <text class="ad-t" x="{{ add $leftX (div $spanW 2) }}" y="{{ add $hwY 25 }}" text-anchor="middle">{{ $d.bottom }}</text>
+  </svg>
+  </div>
+  {{- with $d.caption }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>

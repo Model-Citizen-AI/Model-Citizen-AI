@@ -1,0 +1,50 @@
+# The "where do you want to start?" paths, shown as cards on the front page and
+# on Getting Started by the paths shortcode. Edit them here so both pages stay
+# in step.
+#
+# Each path has a title, a short line saying who it's for, one short paragraph,
+# an icon (board, layers, code or chip; drawn in layouts/_partials/paths.html) and one
+# or more links. A link names a page by its content path, plus an optional
+# fragment for a heading on that page.
+
+- title: Try it out
+  for: See it working on a real board
+  icon: board
+  text: >-
+    Build a Yocto demo image for the NXP FRDM i.MX 93 board, flash it, and run a model on its NPU.
+  links:
+    - label: Try it on the FRDM i.MX 93
+      page: /getting-started/frdm-imx93
+
+- title: Integrate it
+  for: For teams building OS images, distros, BSPs and SDKs
+  icon: layers
+  text: >-
+    Find out what to include in your OS so that apps can use the open stack with all supported hardware.
+  links:
+    - label: Integration guide
+      page: /getting-started/integration
+    - label: Supported hardware
+      page: /getting-started/integration
+      fragment: 1-a-supported-npu
+
+- title: Build on it
+  for: For AI application developers and anyone deploying models
+  icon: code
+  text: >-
+    Point your app's AI framework at Mesa's open inference frontends, then supported parts of your model will automatically run on the accelerator.
+
+  links:
+    - label: "RTLite / TensorFlow Lite guide"
+      page: /getting-started/teflon
+    - label: "PyTorch / ExecuTorch guide"
+      page: /getting-started/torx
+
+- title: Add your hardware
+  for: For SoC vendors, hardware designers and device driver developers
+  icon: chip
+  text: >-
+    Is your hardware not on the list yet? Let's develop the required accelerator drivers together.
+  links:
+    - label: Add support for new hardware
+      page: /getting-started/new-hardware

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="wrap">
+  <article class="prose">
+    <header class="page-head">
+      <h1>Page not found</h1>
+      <p class="page-desc">That page does not exist, or has moved.</p>
+    </header>
+    <p>Try the <a href="{{ site.Home.RelPermalink }}">front page</a> or <a href="{{ "getting-started/" | relURL }}">Getting Started</a>.</p>
+  </article>
+</div>
+{{ end }}

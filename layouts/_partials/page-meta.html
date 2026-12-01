@@ -1,0 +1,8 @@
+<p class="page-meta">
+  {{- with .File }}
+  <a href="{{ site.Params.repo }}/edit/{{ site.Params.repoBranch }}/content/{{ .Path }}">Edit this page</a> ·
+  {{- end }}
+  {{- with .OutputFormats.Get "markdown" }}
+  <a href="{{ .RelPermalink }}">View as Markdown</a>
+  {{- end }}
+</p>

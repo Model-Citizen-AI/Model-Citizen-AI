@@ -1,0 +1,74 @@
+{{- /* Front page diagram: the frameworks in data/frameworks.yaml plug into the
+     Open Inference Stack, which drives a "socket" that cycles through every
+     NPU in data/hardware.yaml (sorted by name). The NPUs are stacked in one
+     grid cell, so the socket is as big as the longest entry and doesn't jump
+     as they cycle. Without JavaScript, or with reduced motion, the first NPU
+     stays in place; screen readers get the whole list either way.
+
+     Markdown between {{< npu-hub >}} and {{< /npu-hub >}} is shown beside the
+     diagram on wide screens (text on the left), and under it on narrow ones.
+     Use {{< npu-hub />}} for the diagram alone. */ -}}
+{{- $npus := sort hugo.Data.hardware "npu" }}
+<div class="npu-hub-section">
+<figure class="npu-hub">
+  <ul class="npu-hub-fws">
+    {{- range hugo.Data.frameworks }}
+    {{- $target := site.GetPage .page }}
+    {{- if not $target }}{{ errorf "npu-hub: page %q not found (data/frameworks.yaml)" .page }}{{ end }}
+    <li><a class="npu-hub-fw" href="{{ $target.RelPermalink }}"><strong>{{ .title }}</strong><span>{{ .note }}</span></a></li>
+    {{- end }}
+  </ul>
+  <div class="npu-hub-stack">Open Inference Stack</div>
+  <div class="npu-hub-wire" aria-hidden="true"></div>
+  <div class="npu-hub-socket">
+    <ul class="npu-hub-npus" aria-label="Supported NPUs">
+      {{- range $i, $n := $npus }}
+      <li{{ if eq $i 0 }} class="on"{{ end }}>
+        <span class="npu-hub-name">{{ .npu }}</span>
+        <span class="npu-hub-soc">{{ .socs }} and others</span>
+        <span class="npu-hub-since">{{ if and .kernel_since .mesa_since }}Linux {{ .kernel_since }} · Mesa {{ .mesa_since }}{{ else }}Under review{{ end }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- if gt (len $npus) 1 }}
+  <div class="npu-hub-dots" aria-hidden="true">
+    {{- range $i, $n := $npus }}<span{{ if eq $i 0 }} class="on"{{ end }}></span>{{ end -}}
+  </div>
+  {{- end }}
+  <figcaption class="npu-hub-links">
+    {{- with site.GetPage "/getting-started/integration" }}
+    <a href="{{ .RelPermalink }}#1-a-supported-npu">Full hardware list<span aria-hidden="true"> →</span></a>
+    {{- end }}
+    {{- with site.GetPage "/getting-started/new-hardware" }}
+    <a href="{{ .RelPermalink }}">Add your hardware<span aria-hidden="true"> →</span></a>
+    {{- end }}
+  </figcaption>
+</figure>
+{{- with strings.TrimSpace .Inner }}
+<div class="npu-hub-text">
+{{ $.Page.RenderString (dict "display" "block") . }}
+</div>
+{{- end }}
+</div>
+<script>
+  document.querySelectorAll('.npu-hub').forEach(hub => {
+    const items = hub.querySelectorAll('.npu-hub-npus > li');
+    const dots = hub.querySelectorAll('.npu-hub-dots > span');
+    if (items.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, paused = false;
+    // Hold still while the reader is pointing at or tabbing through it.
+    hub.addEventListener('mouseenter', () => paused = true);
+    hub.addEventListener('mouseleave', () => paused = false);
+    hub.addEventListener('focusin', () => paused = true);
+    hub.addEventListener('focusout', () => paused = false);
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      items[i].classList.remove('on');
+      dots[i]?.classList.remove('on');
+      i = (i + 1) % items.length;
+      items[i].classList.add('on');
+      dots[i]?.classList.add('on');
+    }, 2600);
+  });
+</script>

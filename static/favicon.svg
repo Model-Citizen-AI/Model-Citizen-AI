@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .chip { stroke: #15202b; } .fig { fill: #0d7a6f; stroke: #0d7a6f; }
+    @media (prefers-color-scheme: dark) { .chip { stroke: #e6ecea; } .fig { fill: #3cc4b2; stroke: #3cc4b2; } }
+  </style>
+  <g class="chip" fill="none" stroke-linecap="round">
+    <path stroke-width="4" d="M22 3v6M32 3v6M42 3v6M22 55v6M32 55v6M42 55v6M3 22h6M3 32h6M3 42h6M55 22h6M55 32h6M55 42h6"/>
+    <rect x="10" y="10" width="44" height="44" rx="10" stroke-width="4"/>
+  </g>
+  <g class="fig" stroke-linecap="round">
+    <path fill="none" stroke-width="5" d="M20 46a12 12 0 0 1 24 0"/>
+    <circle cx="32" cy="25" r="7.5" stroke="none"/>
+  </g>
+</svg>

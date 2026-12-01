@@ -1,0 +1,43 @@
+{{- /* Front page ticker with the newest news items, to show the project is
+     active. One item is visible at a time and the script below cycles
+     through them; without JavaScript, or with reduced motion, only the newest
+     is shown. Renders nothing until there is at least one post. */ -}}
+{{- with site.GetPage "/news" }}
+{{- $section := . }}
+{{- with first 3 .RegularPages.ByDate.Reverse }}
+<section class="latest" aria-labelledby="latest-title">
+  <div class="wrap latest-inner">
+    <h2 id="latest-title" class="latest-label"><a href="{{ $section.RelPermalink }}">Latest news</a></h2>
+    <ul class="latest-list">
+      {{- range $i, $p := . }}
+      <li{{ if eq $i 0 }} class="on"{{ end }}>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+    <a class="latest-all" href="{{ $section.RelPermalink }}">All news →</a>
+  </div>
+</section>
+<script>
+  (() => {
+    const list = document.querySelector('.latest-list');
+    const items = list.children;
+    if (items.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, paused = false;
+    // Hold still while the reader is pointing at or tabbing through it.
+    const strip = list.closest('.latest');
+    strip.addEventListener('mouseenter', () => paused = true);
+    strip.addEventListener('mouseleave', () => paused = false);
+    strip.addEventListener('focusin', () => paused = true);
+    strip.addEventListener('focusout', () => paused = false);
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      items[i].classList.remove('on');
+      i = (i + 1) % items.length;
+      items[i].classList.add('on');
+    }, 4500);
+  })();
+</script>
+{{- end }}
+{{- end }}

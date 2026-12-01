@@ -1,0 +1,81 @@
+# The vendor stack vs. open stack diagram on the About page, drawn by the
+# arch-diagram shortcode. The SVG layout and the Markdown version of the
+# diagram are both generated from this file, so this is the only place to
+# edit it.
+#
+# Rows are drawn top to bottom. Each row has one box per stack, with a title
+# and a short note. Keep titles to about 32 characters and notes to about 44
+# so they fit in the boxes; the build prints a warning if they don't.
+#
+# On the vendor side, "closed: true" draws a padlock on the box, and the boxes
+# are drawn unevenly stacked, tilted and gently wobbling. On the open
+# side, a row with "swap" cycles through its own title and then each
+# alternative (exactly two), to show that the upper layers can change. The
+# brace labelled core_label starts at the first open row marked "core: true"
+# (or the first row without "swap") and runs down to the last row not marked
+# "core: false". Rows marked "core: false" are also drawn as plain boxes.
+#
+# "space" (user or kernel) is only used in the Markdown version of the diagram.
+
+headings:
+  vendor: Typical vendor stack
+  open: Open Inference Stack
+
+top: Your application and model
+bottom: AI accelerator hardware (e.g. NPU)
+core_label: Open Inference Stack
+
+caption: >-
+  Every layer of the open stack is open source software, and the top layers can be swapped.
+
+rows:
+  - space: user
+    vendor:
+      title: Vendor SDK & model compiler
+      note: one per vendor, often one per chip
+      closed: true
+    open:
+      title: TensorFlow Lite / LiteRT
+      note: unmodified, official version
+      swap:
+        - title: PyTorch → ExecuTorch
+          note: unmodified, official version
+        - title: Your next AI framework
+          note: plugs into the same layers
+  - space: user
+    vendor:
+      title: Proprietary runtime
+      note: binary libraries, pinned versions
+      closed: true
+    open:
+      title: Teflon delegate
+      note: in mainline Mesa
+      core: true
+      swap:
+        - title: Torx backend
+          note: in mainline Mesa
+        - title: A new Mesa frontend
+          note: written once, works on every NPU
+  - space: user
+    vendor:
+      title: Closed userspace driver
+      note: no source, no audit
+      closed: true
+    open:
+      title: Mesa NPU drivers
+      note: etnaviv · rocket · ethosu · thames
+  - space: kernel
+    vendor:
+      title: Custom kernel module
+      note: rebuilt for every kernel
+    open:
+      title: DRM accel drivers
+      note: in mainline Linux
+  - space: kernel
+    vendor:
+      title: Vendor BSP kernel
+      note: stuck on an old release
+    open:
+      title: Any distro kernel
+      note: up-to-date & secure
+      core: false

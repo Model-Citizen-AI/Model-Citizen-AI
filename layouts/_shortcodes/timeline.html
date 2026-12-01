@@ -1,0 +1,42 @@
+{{- /* Open AI timeline, from data/timeline.yaml.
+     {{< timeline title="Label" >}}Intro text (Markdown){{< /timeline >}}
+     Hugo renders the full list (in a <details>), so it works without
+     JavaScript; assets/js/timeline.js draws the legend and the interactive
+     strip from the same data, embedded below as JSON. One per page. */ -}}
+{{- $d := hugo.Data.timeline }}
+<aside class="tl" aria-labelledby="tl-label">
+  {{- with .Get "title" }}
+  <p class="tl-label" id="tl-label">{{ . }}</p>
+  {{- end }}
+  {{- with trim .Inner " \n" }}
+  <p class="tl-intro">{{ . | $.Page.RenderString }}</p>
+  {{- end }}
+  <div class="legend" data-tl-legend></div>
+  <div class="viz" data-tl-strip></div>
+  <details class="tl-list">
+    <summary>All entries as a list</summary>
+    <div class="tl-table">
+      <table>
+        <thead><tr><th>Date</th><th>Group</th><th>Entry</th><th>License</th></tr></thead>
+        <tbody>
+          {{- range $d.entries }}
+          {{- $date := string .date }}
+          {{- $when := $date }}
+          {{- $parts := split $date "-" }}
+          {{- if eq (len $parts) 3 }}{{ $when = (time.AsTime $date).Format "2 Jan 2006" }}
+          {{- else if eq (len $parts) 2 }}{{ $when = (time.AsTime (printf "%s-01" $date)).Format "Jan 2006" }}{{ end }}
+          <tr>
+            <td class="y">{{ $when }}</td>
+            <td>{{ (index $d.groups .group).name }}</td>
+            <td><b>{{ .name }}</b>. {{ .desc }}</td>
+            <td>{{ .license }}{{ with .flags }}{{ if in . "ow" }} (open weights){{ end }}{{ end }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <script type="application/json" data-tl-data>{{ $d | jsonify | safeJS }}</script>
+</aside>
+{{- $js := resources.Get "js/timeline.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

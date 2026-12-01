@@ -1,0 +1,29 @@
+# rumdl: Markdown linter and formatter (https://rumdl.dev/)
+#
+#   rumdl check .   report problems
+#   rumdl fmt .     fix what can be fixed, including rewrapping paragraphs
+
+[global]
+line_length = 80
+# Hugo templates that happen to end in .md (e.g. layouts/_shortcodes/*.markdown.md).
+# public/ and resources/ are skipped through .gitignore.
+exclude = ["layouts/**"]
+
+[MD013]
+# Rewrap paragraphs, list items and blockquotes to line_length, also joining
+# lines that are wrapped short.
+reflow = true
+reflow-mode = "normalize"
+# Code can't be rewrapped, so don't flag long lines inside it.
+code-blocks = false
+
+[MD026]
+# Allow headings that end in "!" or "?" (e.g. "It just works!").
+punctuation = ".,;:"
+
+[MD057]
+# Link between pages with site-absolute paths (/getting-started/teflon/), and
+# check them against content/. Hugo resolves "../x/" against the page's URL, not
+# its source file, so rumdl can't check those correctly.
+absolute-links = "relative_to_roots"
+roots = ["content"]

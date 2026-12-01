@@ -1,0 +1,13 @@
+# AI frameworks that reach the NPUs through the Open Inference Stack. Shown at
+# the top of the front page's NPU diagram (npu-hub shortcode), each linking to
+# its guide.
+#
+# Each framework has a title, a short note (shown under the title; keep it to
+# a couple of words) and the content path of its guide.
+
+- title: LiteRT
+  note: TensorFlow Lite
+  page: /getting-started/teflon
+- title: PyTorch
+  note: ExecuTorch
+  page: /getting-started/torx

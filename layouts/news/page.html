@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap">
+  <article class="prose">
+    <header class="page-head">
+      <p class="eyebrow"><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a></p>
+      <h1>{{ .Title }}</h1>
+      {{ partial "news-byline.html" . }}
+    </header>
+    {{ .Content }}
+    <p class="news-back"><a href="{{ .CurrentSection.RelPermalink }}">← All news</a></p>
+    {{ partial "page-meta.html" . }}
+  </article>
+</div>
+{{ end }}
