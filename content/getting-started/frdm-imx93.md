@@ -41,8 +41,7 @@ To build the image, follow the
 [Yocto Project Quick Build](https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html)
 instructions with the following selections and modifications:
 
-* Build from `master` branch (some required components have not yet made it into
-  the released versions)
+* Build the Yocto Project 6.1 `blacksail` release
 * Add the `meta-freescale` layer and configure appropriately:
   * Enable the `machine/imx93-11x11-lpddr4x-frdm` fragment to select the
     FRDM-IMX93 platform as the target for this build.
@@ -67,13 +66,18 @@ e.g.:
 python3 -m venv --clear ./bitbake-setup-venv
 . ./bitbake-setup-venv/bin/activate
 pip install bitbake-setup
-bitbake-setup init --non-interactive poky-master poky-with-sstate distro/poky machine/qemuarm64
+bitbake-setup init --non-interactive poky-blacksail poky-with-sstate distro/poky machine/qemuarm64
 
-cd bitbake-builds/poky-master
+cd bitbake-builds/poky-blacksail
 . build/init-build-env
 
 # bitbake-layers takes care of dependencies automatically
-bitbake-layers layerindex-fetch -b master -f ../layers meta-freescale meta-tensorflow
+bitbake-layers layerindex-fetch -b blacksail -f ../layers meta-freescale meta-python
+
+# meta-tensorflow has no blacksail branch, and the layer index does not list it
+# for blacksail, so add its master branch by hand
+git clone -b master https://git.yoctoproject.org/meta-tensorflow ../layers/meta-tensorflow
+bitbake-layers add-layer ../layers/meta-tensorflow
 
 bitbake-config-build enable-fragment machine/imx93-11x11-lpddr4x-frdm \
     freescale-layer/bsp/fslc freescale-layer/eula/accept-fsl-eula \
@@ -113,7 +117,7 @@ bitbake core-image-sato
 1. Then run it:
 
     ```sh
-    cd bitbake-builds/poky-master/build/tmp/deploy/images/imx93-11x11-lpddr4x-frdm
+    cd bitbake-builds/poky-blacksail/build/tmp/deploy/images/imx93-11x11-lpddr4x-frdm
     uuu flash-frdm.uuu
     ```
 
