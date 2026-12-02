@@ -35,7 +35,7 @@
     Point your app's AI framework at Mesa's open inference frontends, then supported parts of your model will automatically run on the accelerator.
 
   links:
-    - label: "RTLite / TensorFlow Lite guide"
+    - label: "LiteRT / TensorFlow Lite guide"
       page: /getting-started/teflon
     - label: "PyTorch / ExecuTorch guide"
       page: /getting-started/torx

@@ -30,7 +30,7 @@ help you do that.
    at least the first 6 chapters. And then watch
    [But what is a convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA).
    These videos take these deeply mathematical topics and break them down into
-   digestable explanatory visuals.
+   digestible explanatory visuals.
 1. Now go deeper on any particular topics of interest in the extensive
    [Introduction to Machine Learning Systems](https://mlsysbook.ai/vol1/) open
    textbook, and bookmark this for future reference when needed.
@@ -38,7 +38,7 @@ help you do that.
 ## Learning about the Open NPU stack
 
 1. Go back to the April 2023 entries on
-   [Tomeu Visozo's blog](https://blog.tomeuvizoso.net/), and read forward. Tomeu
+   [Tomeu Vizoso's blog](https://blog.tomeuvizoso.net/), and read forward. Tomeu
    will walk you through the challenges he faced in the early days of creating
    this stack.
 2. Watch Tomeu's talk at Embedded Recipes 2023 for more on those challenges.

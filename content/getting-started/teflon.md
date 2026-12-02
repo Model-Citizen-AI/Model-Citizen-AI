@@ -1,6 +1,6 @@
 ---
 title: Teflon
-linkTitle: "Teflon: RTLite (TFLite)"
+linkTitle: "Teflon: LiteRT (TFLite)"
 description: Use LiteRT (TensorFlow Lite) with the Open Inference Stack.
 weight: 30
 group: Build on it
@@ -15,11 +15,11 @@ supports, so your application code does not change from one board to the next.
 ## What Teflon does
 
 LiteRT can hand parts of a model to a *delegate*, a plugin that runs them on an
-accelerator. Teflon is an external delegate that RTLite loads at runtime.
+accelerator. Teflon is an external delegate that LiteRT loads at runtime.
 
 When the model is loaded, Teflon looks at each operation and asks Mesa whether
 your NPU can run it. Supported operations such as convolutions are compiled for
-the NPU. Everything else gets run on the CPU, and RTLite moves data between the
+the NPU. Everything else gets run on the CPU, and LiteRT moves data between the
 two automatically.
 
 ## Using Teflon
