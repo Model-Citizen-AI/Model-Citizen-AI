@@ -1,0 +1,9 @@
+{{- /* GoatCounter page-view counting (cookieless, no personal data). Only
+     included in production builds, so `hugo server` previews aren't counted.
+     Set params.goatcounter in hugo.toml to the site's /count endpoint, or
+     remove it to turn counting off. */ -}}
+{{- with site.Params.goatcounter }}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}
+{{- end }}

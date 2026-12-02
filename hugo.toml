@@ -8,6 +8,8 @@ enableRobotsTXT = true
   description = 'Model Citizen is a community building the Open Inference Stack: open source drivers and tooling, developed upstream, that make AI accelerators work like any other hardware.'
   repo = 'https://github.com/Model-Citizen-AI/Model-Citizen-AI'
   repoBranch = 'main'
+  # GoatCounter endpoint for cookieless page-view stats (production builds only).
+  goatcounter = 'https://modelcitizen.goatcounter.com/count'
   # Rotating words after "Open source AI acceleration for" on the front page.
   spinner = [
     'the edge', 'embedded devices', 'local models', 'robotics',
