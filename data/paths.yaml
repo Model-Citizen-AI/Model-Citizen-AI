@@ -26,7 +26,7 @@
       page: /getting-started/integration
     - label: Supported hardware
       page: /getting-started/integration
-      fragment: 1-a-supported-npu
+      fragment: supported-hardware
 
 - title: Build on it
   for: For AI application developers and anyone deploying models

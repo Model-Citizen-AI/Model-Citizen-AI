@@ -2,7 +2,7 @@
 title: The Open Inference Stack
 description: Model Citizen is a community building the Open Inference Stack, open source drivers and tooling, developed upstream, that make AI accelerators work like any other hardware.
 lede: >-
-  Production-ready open source drivers and tools that make the AI accelerator in your apps "just work." AI was born open, let's keep it that way.
+  Production-ready open source drivers and tools that make the AI accelerator in your device "just work." AI was born open, let's keep it that way.
 ---
 
 ## Let's get started!

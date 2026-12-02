@@ -17,7 +17,7 @@ Every layer is open source, from the kernel driver up to the framework.
 
 And there is plenty of exciting stuff in the pipe! More NPU support is coming
 soon, including
-[Vivante VIP9000](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45078),
+[VeriSilicon (Vivante) VIP9000](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45078),
 [Rockchip RK3568](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/42134),
 [Rockchip RK3576](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43804),
 and we'll soon be able to celebrate a 4th vendor joining the ranks, with

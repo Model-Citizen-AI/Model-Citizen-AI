@@ -17,7 +17,7 @@ contribution norms for those projects.
 | Teflon & Torx frontends | [`src/gallium/frontends/`](https://gitlab.freedesktop.org/mesa/mesa/-/tree/main/src/gallium/frontends/) in Mesa |
 | Mesa NPU drivers | `src/gallium/drivers/` (`etnaviv`, `rocket`, `ethosu`, ...) |
 
-Read the project's own developer guidelines:
+Read the projects' own developer guidelines:
 
 - Linux:
   [Kernel Development Process](https://docs.kernel.org/process/development-process.html),

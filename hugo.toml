@@ -56,6 +56,11 @@ enableRobotsTXT = true
   section = ['html', 'markdown']
   page = ['html', 'markdown']
 
+# Embed YouTube videos from youtube-nocookie.com, which sets no cookies until
+# the viewer plays a video.
+[privacy.youtube]
+  privacyEnhanced = true
+
 [markup.highlight]
   noClasses = false
 

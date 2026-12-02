@@ -40,15 +40,10 @@ The first step is to install the package:
 pip install ai-edge-litert
 ```
 
-In the "Obtain a model" step, here instead of using the standard MobileNetV2
-image suggested by the LiteRT guide, we use a quantized (int8) version instead.
-The model used in the Getting Started guide uses float32 operations which are
-typically not supported by our target NPUs.
-
-The guide's "Obtain a model" step downloads a float32 MobileNetV2. Most NPUs
-supported by the stack only run quantized (integer) operations, so a float32
-model would run entirely on the CPU. Here we download a quantized (int8)
-MobileNetV2 instead:
+In the "Obtain a model" step, instead of using the standard MobileNetV2 image
+suggested by the LiteRT guide, we need to use a quantized (int8) version
+instead. The model used in the Getting Started guide uses float32 operations
+which are typically not supported by our target NPUs.
 
 ```sh
 curl -L -o mobilenet_v2_quant.tgz \
@@ -59,7 +54,8 @@ tar xzf mobilenet_v2_quant.tgz mobilenet_v2_1.0_224_quant.tflite
 ### Test LiteRT on CPU
 
 In the following step, adjust the example app to use the int8 model filename
-from the above download:
+from the above download, and adjust the input and output lines for the new model
+format:
 
 ```python
 # Platform: Linux, macOS, Windows • Accelerators: CPU / GPU / NPU
@@ -73,19 +69,19 @@ model = CompiledModel.from_file("mobilenet_v2_1.0_224_quant.tflite", HardwareAcc
 input_buffers = model.create_input_buffers(0)
 output_buffers = model.create_output_buffers(0)
 
-# 3. Populate input buffer with test tensor (1x3x224x224 float32 for MobileNetV2)
-input_data = np.zeros((1, 3, 224, 224), dtype=np.float32)
+# 3. Populate input buffer with test tensor (1x224x224x3 uint8 for quantized MobileNetV2)
+input_data = np.zeros((1, 224, 224, 3), dtype=np.uint8)
 input_buffers[0].write(input_data)
 
 # 4. Execute on-device inference
 model.run_by_index(0, input_buffers, output_buffers)
 
-# 5. Read output tensor and inspect classification logits (1,000 ImageNet classes)
-output = output_buffers[0].read(1000, np.float32)
+# 5. Read output tensor and inspect classification scores (background + 1,000 ImageNet classes)
+output = output_buffers[0].read(1001, np.uint8)
 top_class = np.argmax(output)
 print("LiteRT Python inference completed successfully!")
 print(f"Output shape: {output.shape}")
-print(f"Top predicted class index: {top_class}, score: {output[top_class]:.4f}")
+print(f"Top predicted class index: {top_class}, score: {output[top_class]}")
 ```
 
 Run the above example app to confirm that LiteRT is operational running on the
@@ -119,7 +115,7 @@ model.set_tensor(inp["index"], input_data)
 # 4. Execute on-device inference
 model.invoke()
 
-# 5. Read output tensor and inspect classification logits (1,000 ImageNet classes)
+# 5. Read output tensor and inspect classification scores (background + 1,000 ImageNet classes)
 output = model.get_tensor(out["index"]).reshape(-1)
 top_class = np.argmax(output)
 print("LiteRT Python inference completed successfully!")
@@ -127,7 +123,7 @@ print(f"Output shape: {output.shape}")
 print(f"Top predicted class index: {top_class}, score: {output[top_class]}")
 ```
 
-## Tips and Tricks
+## Tips and tricks
 
 ### Checking for accelerated operations
 

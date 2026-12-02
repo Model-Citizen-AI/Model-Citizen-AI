@@ -11,7 +11,7 @@ the OS needs so that apps can run models on an NPU with the Open Inference
 Stack. Everything here is upstream, there are no vendor-specific components to
 add.
 
-## Supported Hardware
+## Supported hardware
 
 {{< hw-table >}}
 
@@ -62,5 +62,9 @@ separated by commas.
 ## Supported AI frameworks
 
 With the stack now included in your software distribution, app developers can
-now make use of the Open Inference Stack via LiteRT or ExecuTorch. It might be
+make use of the Open Inference Stack via LiteRT or ExecuTorch. It might be
 helpful to preinstall tested versions of those frameworks.
+
+See the [LiteRT / TensorFlow Lite guide](/getting-started/teflon/) and the
+[PyTorch / ExecuTorch guide](/getting-started/torx/) for how apps use Teflon and
+Torx.

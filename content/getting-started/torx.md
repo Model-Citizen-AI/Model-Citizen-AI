@@ -9,7 +9,7 @@ group: Build on it
 To run PyTorch models on the Open Inference Stack, you use
 [ExecuTorch](https://docs.pytorch.org/executorch/), PyTorch's framework for
 on-device inference, just like you normally would, with minor adaptations to use
-the **Torx** delegate. Torx is part of [Mesa](https://docs.mesa3d.org/torx.html)
+the **Torx** backend. Torx is part of [Mesa](https://docs.mesa3d.org/torx.html)
 since version 26.3.
 
 > [!NOTE]
@@ -149,7 +149,7 @@ the target device.
 > If you're not sure which `MESA_ML_DEVICE` value to use, you can also compile a
 > model for any NPU and then try to load it on the target device. The resultant
 > error message will indicate the correct value to use. For example:
-> `TorxBackend: Mismatched device id, expected ethosu-65-256-98304 got ethosu-65-256-0`.`
+> `TorxBackend: Mismatched device id, expected ethosu-65-256-98304 got ethosu-65-256-0`.
 
 ### Adapt the test for the NPU
 
@@ -190,7 +190,7 @@ Testing this on
 the FRDM i.MX 93 board, the NPU version takes about 8 ms per inference, against
 about 76 ms for the guide's float32 model on the CPU.
 
-## Tips and Tricks
+## Tips and tricks
 
 ### Checking which operations run on the NPU
 
