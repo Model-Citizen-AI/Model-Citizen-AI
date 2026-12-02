@@ -16,7 +16,7 @@ Machine Learning. As you get deeper into these topics, you will benefit from
 taking your knowledge to the next level. Here are some recommended resources to
 help you do that.
 
-1. Start with Karin Yaghmour's
+1. Start with Karim Yaghmour's
    [Edge AI on Linux](https://www.youtube.com/watch?v=9aFTiVZ4qiU&list=PLeGlGrJwr9P8)
    talk at the 2026 Embedded Linux Conference Europe. The first half of the
    session gives an excellent taster of the inner workings of ML/AI
