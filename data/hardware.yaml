@@ -16,6 +16,12 @@
   kernel_since: "6.8"
   mesa: etnaviv
   mesa_since: "25.0"
+- npu: VeriSilicon VIP9000
+  socs: Allwinner T527
+  kernel: etnaviv
+  kernel_since: "7.5"
+  mesa: etnaviv
+  mesa_since: "27.0"
 - npu: Rockchip RKNN
   socs: Rockchip RK3588
   kernel: rocket
