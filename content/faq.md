@@ -101,4 +101,4 @@ vendor's SDK, runtime or kernel module, and you do not need them installed.
 
 We hope that vendors consider the Open Inference Stack to be their
 official/primary offering in future, and acknowledge and appreciate ongoing
-involvement from vendors such as Arm and Rockchip.
+involvement from vendors including Arm, Qualcomm and Rockchip.
