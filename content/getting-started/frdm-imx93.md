@@ -74,9 +74,8 @@ cd bitbake-builds/poky-blacksail
 # bitbake-layers takes care of dependencies automatically
 bitbake-layers layerindex-fetch -b blacksail -f ../layers meta-freescale meta-python
 
-# meta-tensorflow has no blacksail branch, and the layer index does not list it
-# for blacksail, so add its master branch by hand
-git clone -b master https://git.yoctoproject.org/meta-tensorflow ../layers/meta-tensorflow
+# the layer index does not list meta-tensorflow for blacksail, so add it by hand
+git clone -b blacksail https://git.yoctoproject.org/meta-tensorflow ../layers/meta-tensorflow
 bitbake-layers add-layer ../layers/meta-tensorflow
 
 bitbake-config-build enable-fragment machine/imx93-11x11-lpddr4x-frdm \
