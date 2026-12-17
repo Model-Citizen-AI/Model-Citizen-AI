@@ -4,7 +4,7 @@
     <tr><th>NPU</th><th>Example SoCs</th><th>Kernel driver</th><th>Mesa driver</th></tr>
   </thead>
   <tbody>
-    {{- range hugo.Data.hardware }}
+    {{- range sort hugo.Data.hardware "npu" }}
     <tr>
       <td>{{ .npu }}</td>
       <td>{{ .socs }}</td>
