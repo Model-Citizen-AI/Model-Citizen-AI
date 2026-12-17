@@ -28,9 +28,15 @@
   kernel_since: "6.18"
   mesa: rocket
   mesa_since: "25.3"
-- npu: Arm Ethos-U65 / U85
+- npu: Arm Ethos-U65
   socs: NXP i.MX 93
   kernel: ethosu
   kernel_since: "6.19"
   mesa: ethosu
   mesa_since: "26.0"
+- npu: Arm Ethos-U85
+  socs: Alif Ensemble E8
+  kernel: ethosu
+  kernel_since: "6.19"
+  mesa: ethosu
+  mesa_since: "26.1"
